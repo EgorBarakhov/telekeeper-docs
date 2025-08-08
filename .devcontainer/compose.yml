@@ -1,0 +1,18 @@
+version: "3.8"
+
+services:
+  docs:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ..:/workspace:cached
+    command: sleep infinity
+    depends_on:
+      - plantuml
+
+  plantuml:
+    image: plantuml/plantuml-server:jetty
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
